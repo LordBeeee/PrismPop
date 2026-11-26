@@ -1,0 +1,108 @@
+{
+  "id": "gear_pit",
+  "kind": "gear_pit",
+  "name": "Rainbow Gear Pit",
+  "arena": {
+    "center": [
+      540,
+      980
+    ],
+    "radius": 440
+  },
+  "spawn": {
+    "position": [
+      540,
+      580
+    ],
+    "velocity": [
+      0,
+      0
+    ]
+  },
+  "physics": {
+    "gravity": [
+      0,
+      900
+    ],
+    "ballRadius": 9
+  },
+  "rules": {
+    "squeezeDot": -0.6,
+    "squeezeTicks": 12,
+    "popCooldownS": 1.0,
+    "maxPopsPerStep": 6,
+    "minPressure": 0
+  },
+  "obstacles": [
+    {
+      "type": "segment",
+      "a": [
+        528,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "segment",
+      "a": [
+        552,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "rotor",
+      "center": [
+        330,
+        1160
+      ],
+      "length": 180,
+      "thickness": 9,
+      "omegaDegPerS": 28,
+      "arms": 6
+    },
+    {
+      "type": "rotor",
+      "center": [
+        750,
+        1160
+      ],
+      "length": 180,
+      "thickness": 9,
+      "omegaDegPerS": -28,
+      "arms": 6
+    },
+    {
+      "type": "arc",
+      "center": [
+        320,
+        920
+      ],
+      "radius": 90,
+      "startDeg": 0,
+      "endDeg": 180,
+      "thickness": 8,
+      "segments": 20
+    },
+    {
+      "type": "arc",
+      "center": [
+        760,
+        920
+      ],
+      "radius": 90,
+      "startDeg": 0,
+      "endDeg": 180,
+      "thickness": 8,
+      "segments": 20
+    }
+  ]
+}

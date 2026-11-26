@@ -1,0 +1,73 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "prismpop",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-01",
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "prismpop",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "development",
+    "PUBLIC_BASE_URL": "http://localhost:8787",
+    "DEV_WEB_ORIGIN": "http://localhost:5173",
+    "DEFAULT_TZ": "Asia/Ho_Chi_Minh",
+    "TIKTOK_MODE": "mock"
+  },
+  "r2_buckets": [
+    {
+      "binding": "VIDEOS",
+      "bucket_name": "prismpop-videos"
+    }
+  ],
+  "queues": {
+    "consumers": [
+      {
+        "max_batch_size": 1,
+        "max_retries": 5,
+        "queue": "prismpop-post"
+      },
+      {
+        "max_batch_size": 1,
+        "max_retries": 5,
+        "queue": "prismpop-status"
+      },
+      {
+        "max_batch_size": 1,
+        "max_retries": 5,
+        "queue": "prismpop-maintenance"
+      }
+    ],
+    "producers": [
+      {
+        "binding": "POST_QUEUE",
+        "queue": "prismpop-post"
+      },
+      {
+        "binding": "STATUS_QUEUE",
+        "queue": "prismpop-status"
+      },
+      {
+        "binding": "MAINTENANCE_QUEUE",
+        "queue": "prismpop-maintenance"
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "* * * * *",
+      "0 */6 * * *",
+      "30 0 * * *"
+    ]
+  }
+}

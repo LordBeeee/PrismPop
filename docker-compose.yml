@@ -1,0 +1,81 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    init: true
+    env_file: .env
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - api-state:/workspace/.state
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/auth/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      start_period: 30s
+      retries: 12
+  web:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    init: true
+    command: ["npm", "run", "dev", "--workspace", "@prismpop/web"]
+    environment:
+      API_PROXY_URL: http://api:8787
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+  cron:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    init: true
+    command: ["node", "scripts/dev-cron.mjs"]
+    environment:
+      API_URL: http://api:8787
+    depends_on:
+      api:
+        condition: service_healthy
+  renderer-worker:
+    build:
+      context: .
+      dockerfile: apps/renderer/Dockerfile
+    init: true
+    cpus: 2
+    mem_limit: 2g
+    env_file: .env
+    environment:
+      API_URL: http://api:8787
+    entrypoint: ["python", "-m", "renderer.worker"]
+    volumes:
+      - renderer-cache:/data
+    depends_on:
+      api:
+        condition: service_healthy
+  renderer:
+    profiles: ["render"]
+    build:
+      context: .
+      dockerfile: apps/renderer/Dockerfile
+    init: true
+    cpus: 2
+    mem_limit: 2g
+    volumes:
+      - ./out:/data
+    command: ["render", "--map", "windmill", "--seed", "42", "--out", "/data/p2.mp4", "--preview-png"]
+  renderer-test:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: apps/renderer/Dockerfile
+    init: true
+    cpus: 2
+    mem_limit: 2g
+    entrypoint: []
+    command: ["python", "-m", "pytest", "-q"]
+volumes:
+  api-state:
+  renderer-cache:

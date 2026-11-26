@@ -1,0 +1,100 @@
+{
+  "id": "hourglass",
+  "kind": "hourglass",
+  "name": "Hourglass Chambers",
+  "arena": {
+    "center": [
+      540,
+      980
+    ],
+    "radius": 440
+  },
+  "spawn": {
+    "position": [
+      540,
+      580
+    ],
+    "velocity": [
+      0,
+      0
+    ]
+  },
+  "physics": {
+    "gravity": [
+      0,
+      900
+    ],
+    "ballRadius": 9
+  },
+  "rules": {
+    "squeezeDot": -0.6,
+    "squeezeTicks": 12,
+    "popCooldownS": 1.0,
+    "maxPopsPerStep": 6,
+    "minPressure": 0
+  },
+  "obstacles": [
+    {
+      "type": "segment",
+      "a": [
+        528,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "segment",
+      "a": [
+        552,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "polyline",
+      "points": [
+        [
+          270,
+          810
+        ],
+        [
+          420,
+          990
+        ],
+        [
+          270,
+          1190
+        ]
+      ],
+      "closed": false,
+      "thickness": 8
+    },
+    {
+      "type": "polyline",
+      "points": [
+        [
+          810,
+          810
+        ],
+        [
+          660,
+          990
+        ],
+        [
+          810,
+          1190
+        ]
+      ],
+      "closed": false,
+      "thickness": 8
+    }
+  ]
+}

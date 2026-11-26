@@ -1,0 +1,37 @@
+{
+  "name": "prismpop",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:docker": "docker compose up --build api web cron renderer-worker",
+    "setup:dev": "node scripts/setup-dev.mjs",
+    "db:migrate": "npm run db:migrate --workspace @prismpop/api",
+    "build": "npm run build --workspace @prismpop/web && npm run build --workspace @prismpop/api",
+    "render": "node scripts/renderer.mjs render",
+    "test": "npm run check --workspaces --if-present && npm run test --workspaces --if-present && node scripts/renderer.mjs test",
+    "test:js": "npm run test --workspaces --if-present",
+    "e2e": "playwright test && npm run test:pipeline",
+    "lint": "npm run check --workspaces --if-present && node scripts/renderer.mjs lint",
+    "bench": "node scripts/renderer.mjs bench",
+    "bench:auth": "node scripts/bench-auth.mjs",
+    "contact-sheet": "node scripts/renderer.mjs contact-sheet",
+    "validate:p2": "node scripts/renderer.mjs validate",
+    "test:docker": "docker compose run --rm renderer-test",
+    "lint:docker": "docker compose run --rm renderer-test ruff check .",
+    "renderer:worker": "node scripts/renderer-worker.mjs",
+    "dev:cron": "node scripts/dev-cron.mjs",
+    "test:pipeline": "npm run test --workspace @prismpop/api -- test/pipeline.test.ts",
+    "validate:p4-render": "node scripts/validate-p4-render.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "esbuild": "0.28.2",
+    "vite": "8.3.8"
+  }
+}

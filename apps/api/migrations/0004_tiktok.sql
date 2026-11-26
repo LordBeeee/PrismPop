@@ -1,0 +1,12 @@
+ALTER TABLE accounts ADD COLUMN connection_version INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE accounts ADD COLUMN refresh_lock TEXT;
+ALTER TABLE accounts ADD COLUMN refresh_until INTEGER;
+ALTER TABLE accounts ADD COLUMN tiktok_nickname TEXT;
+CREATE UNIQUE INDEX idx_live_identity ON accounts(tiktok_open_id) WHERE connection_mode IN('live','sandbox') AND tiktok_open_id IS NOT NULL;
+CREATE TABLE oauth_states(state_hash TEXT PRIMARY KEY,account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,flow_hash TEXT NOT NULL,connection_version INTEGER NOT NULL,expires_at INTEGER NOT NULL);
+CREATE INDEX idx_oauth_expiry ON oauth_states(expires_at);
+ALTER TABLE posts ADD COLUMN init_state TEXT NOT NULL DEFAULT 'none';
+ALTER TABLE posts ADD COLUMN provider_open_id TEXT;
+ALTER TABLE posts ADD COLUMN provider_mode TEXT;
+CREATE TABLE tiktok_uploads(publish_id TEXT PRIMARY KEY,post_id TEXT NOT NULL UNIQUE REFERENCES posts(id) ON DELETE CASCADE,url_enc TEXT NOT NULL,url_iv TEXT NOT NULL,size_bytes INTEGER NOT NULL,uploaded_bytes INTEGER NOT NULL DEFAULT 0,expires_at INTEGER NOT NULL);
+CREATE TABLE token_revocations(id TEXT PRIMARY KEY,token_enc TEXT NOT NULL,token_iv TEXT NOT NULL,created_at INTEGER NOT NULL);

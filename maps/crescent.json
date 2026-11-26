@@ -1,0 +1,102 @@
+{
+  "id": "crescent",
+  "kind": "crescent",
+  "name": "Crescent Falls",
+  "arena": {
+    "center": [
+      540,
+      980
+    ],
+    "radius": 440
+  },
+  "spawn": {
+    "position": [
+      540,
+      580
+    ],
+    "velocity": [
+      0,
+      0
+    ]
+  },
+  "physics": {
+    "gravity": [
+      0,
+      900
+    ],
+    "ballRadius": 9
+  },
+  "rules": {
+    "squeezeDot": -0.6,
+    "squeezeTicks": 12,
+    "popCooldownS": 1.0,
+    "maxPopsPerStep": 6,
+    "minPressure": 0
+  },
+  "obstacles": [
+    {
+      "type": "segment",
+      "a": [
+        528,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "segment",
+      "a": [
+        552,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "arc",
+      "center": [
+        320,
+        920
+      ],
+      "radius": 100,
+      "startDeg": 30,
+      "endDeg": 290,
+      "thickness": 8,
+      "segments": 20
+    },
+    {
+      "type": "arc",
+      "center": [
+        760,
+        1080
+      ],
+      "radius": 130,
+      "startDeg": -140,
+      "endDeg": 120,
+      "thickness": 8,
+      "segments": 20
+    },
+    {
+      "type": "peg",
+      "position": [
+        300,
+        1150
+      ],
+      "radius": 20
+    },
+    {
+      "type": "peg",
+      "position": [
+        770,
+        820
+      ],
+      "radius": 20
+    }
+  ]
+}

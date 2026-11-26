@@ -1,0 +1,158 @@
+{
+  "id": "pegboard",
+  "kind": "pegboard",
+  "name": "Prismatic Pegboard",
+  "arena": {
+    "center": [
+      540,
+      980
+    ],
+    "radius": 440
+  },
+  "spawn": {
+    "position": [
+      540,
+      580
+    ],
+    "velocity": [
+      0,
+      0
+    ]
+  },
+  "physics": {
+    "gravity": [
+      0,
+      900
+    ],
+    "ballRadius": 9
+  },
+  "rules": {
+    "squeezeDot": -0.6,
+    "squeezeTicks": 12,
+    "popCooldownS": 1.0,
+    "maxPopsPerStep": 6,
+    "minPressure": 0
+  },
+  "obstacles": [
+    {
+      "type": "segment",
+      "a": [
+        528,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "segment",
+      "a": [
+        552,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "peg",
+      "position": [
+        300,
+        820
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        400,
+        820
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        680,
+        820
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        780,
+        820
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        300,
+        960
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        400,
+        960
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        680,
+        960
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        780,
+        960
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        300,
+        1100
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        400,
+        1100
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        680,
+        1100
+      ],
+      "radius": 14
+    },
+    {
+      "type": "peg",
+      "position": [
+        780,
+        1100
+      ],
+      "radius": 14
+    }
+  ]
+}

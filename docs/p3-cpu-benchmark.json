@@ -1,0 +1,42 @@
+{
+  "method": "V8 CPU profiler attached only to the app Worker isolate; excludes idle and separate D1 isolate samples",
+  "sampling_interval_us": 100,
+  "process_counter_method": "Windows process CPU counters: Node harness plus its dedicated workerd child, including D1",
+  "warmup_operations_per_kind": 1,
+  "results": [
+    {
+      "kind": "crypto",
+      "count": 200,
+      "total_process_cpu_ms": 78.125,
+      "mean_process_cpu_ms": 0.390625,
+      "sampled_worker_cpu_ms": 22.333,
+      "mean_worker_cpu_ms": 0.11166499999999999,
+      "idle_ms": 31.616,
+      "samples": 32,
+      "wall_ms": 622.8827999999999
+    },
+    {
+      "kind": "login",
+      "count": 200,
+      "total_process_cpu_ms": 1437.875,
+      "mean_process_cpu_ms": 7.189375,
+      "sampled_worker_cpu_ms": 1338.979,
+      "mean_worker_cpu_ms": 6.694895,
+      "idle_ms": 119.556,
+      "samples": 544,
+      "wall_ms": 2051.3129999999996
+    },
+    {
+      "kind": "stepup",
+      "count": 200,
+      "total_process_cpu_ms": 1656.625,
+      "mean_process_cpu_ms": 8.283125,
+      "sampled_worker_cpu_ms": 1635.503,
+      "mean_worker_cpu_ms": 8.177515,
+      "idle_ms": 167.294,
+      "samples": 641,
+      "wall_ms": 2386.7497000000003
+    }
+  ],
+  "below_10ms_mean": true
+}

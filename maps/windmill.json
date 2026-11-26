@@ -1,0 +1,84 @@
+{
+  "id": "windmill",
+  "kind": "windmill",
+  "name": "Windmill Workshop",
+  "arena": {
+    "center": [
+      540,
+      980
+    ],
+    "radius": 440
+  },
+  "spawn": {
+    "position": [
+      540,
+      580
+    ],
+    "velocity": [
+      0,
+      0
+    ]
+  },
+  "physics": {
+    "gravity": [
+      0,
+      900
+    ],
+    "ballRadius": 9
+  },
+  "rules": {
+    "squeezeDot": -0.6,
+    "squeezeTicks": 12,
+    "popCooldownS": 1.0,
+    "maxPopsPerStep": 6,
+    "minPressure": 0
+  },
+  "obstacles": [
+    {
+      "type": "segment",
+      "a": [
+        528,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "segment",
+      "a": [
+        552,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "rotor",
+      "center": [
+        310,
+        970
+      ],
+      "length": 210,
+      "thickness": 9,
+      "omegaDegPerS": 35,
+      "arms": 4
+    },
+    {
+      "type": "rotor",
+      "center": [
+        770,
+        1040
+      ],
+      "length": 210,
+      "thickness": 9,
+      "omegaDegPerS": -35,
+      "arms": 4
+    }
+  ]
+}

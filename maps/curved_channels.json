@@ -1,0 +1,110 @@
+{
+  "id": "curved_channels",
+  "kind": "curved_channels",
+  "name": "Curved Channels",
+  "arena": {
+    "center": [
+      540,
+      980
+    ],
+    "radius": 440
+  },
+  "spawn": {
+    "position": [
+      540,
+      580
+    ],
+    "velocity": [
+      0,
+      0
+    ]
+  },
+  "physics": {
+    "gravity": [
+      0,
+      900
+    ],
+    "ballRadius": 9
+  },
+  "rules": {
+    "squeezeDot": -0.6,
+    "squeezeTicks": 12,
+    "popCooldownS": 1.0,
+    "maxPopsPerStep": 6,
+    "minPressure": 0
+  },
+  "obstacles": [
+    {
+      "type": "segment",
+      "a": [
+        528,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "segment",
+      "a": [
+        552,
+        610
+      ],
+      "b": [
+        540,
+        1380
+      ],
+      "thickness": 8
+    },
+    {
+      "type": "arc",
+      "center": [
+        300,
+        990
+      ],
+      "radius": 140,
+      "startDeg": -70,
+      "endDeg": 70,
+      "thickness": 8,
+      "segments": 20
+    },
+    {
+      "type": "arc",
+      "center": [
+        780,
+        990
+      ],
+      "radius": 140,
+      "startDeg": 110,
+      "endDeg": 250,
+      "thickness": 8,
+      "segments": 20
+    },
+    {
+      "type": "arc",
+      "center": [
+        300,
+        990
+      ],
+      "radius": 90,
+      "startDeg": -60,
+      "endDeg": 60,
+      "thickness": 8,
+      "segments": 20
+    },
+    {
+      "type": "arc",
+      "center": [
+        780,
+        990
+      ],
+      "radius": 90,
+      "startDeg": 120,
+      "endDeg": 240,
+      "thickness": 8,
+      "segments": 20
+    }
+  ]
+}

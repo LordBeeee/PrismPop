@@ -1,0 +1,13 @@
+{
+  "id": "wedge",
+  "kind": "wedge_bowl",
+  "name": "Rainbow Pressure",
+  "arena": {"center": [540, 980], "radius": 440},
+  "spawn": {"position": [540, 650], "velocity": [0, 0]},
+  "physics": {"gravity": [0, 900], "ballRadius": 9},
+  "rules": {"squeezeDot": -0.6, "squeezeTicks": 12, "popCooldownS": 1.0, "maxPopsPerStep": 6, "minPressure": 0},
+  "obstacles": [
+    {"type": "segment", "a": [522, 610], "b": [540, 1380], "thickness": 8},
+    {"type": "segment", "a": [558, 610], "b": [540, 1380], "thickness": 8}
+  ]
+}

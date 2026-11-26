@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "study_seed": 20261126,
+  "case_count": 50,
+  "health": [
+    {
+      "map_id": "arc_funnel",
+      "seed": 0,
+      "pops_in_15s": 194,
+      "passed": true
+    },
+    {
+      "map_id": "arc_funnel",
+      "seed": 1,
+      "pops_in_15s": 212,
+      "passed": true
+    },
+    {
+      "map_id": "arc_funnel",
+      "seed": 42,
+      "pops_in_15s": 201,
+      "passed": true
+    },
+    {
+      "map_id": "crescent",
+      "seed": 0,
+      "pops_in_15s": 194,
+      "passed": true
+    },
+    {
+      "map_id": "crescent",
+      "seed": 1,
+      "pops_in_15s": 212,
+      "passed": true
+    },
+    {
+      "map_id": "crescent",
+      "seed": 42,
+      "pops_in_15s": 201,
+      "passed": true
+    },
+    {
+      "map_id": "curved_channels",
+      "seed": 0,
+      "pops_in_15s": 196,
+      "passed": true
+    },
+    {
+      "map_id": "curved_channels",
+      "seed": 1,
+      "pops_in_15s": 213,
+      "passed": true
+    },
+    {
+      "map_id": "curved_channels",
+      "seed": 42,
+      "pops_in_15s": 200,
+      "passed": true
+    },
+    {
+      "map_id": "funnel",
+      "seed": 0,
+      "pops_in_15s": 192,
+      "passed": true
+    },
+    {
+      "map_id": "funnel",
+      "seed": 1,
+      "pops_in_15s": 209,
+      "passed": true
+    },
+    {
+      "map_id": "funnel",
+      "seed": 42,
+      "pops_in_15s": 198,
+      "passed": true
+    },
+    {
+      "map_id": "gear_pit",
+      "seed": 0,
+      "pops_in_15s": 193,
+      "passed": true
+    },
+    {
+      "map_id": "gear_pit",
+      "seed": 1,
+      "pops_in_15s": 208,
+      "passed": true
+    },
+    {
+      "map_id": "gear_pit",
+      "seed": 42,
+      "pops_in_15s": 199,
+      "passed": true
+    },
+    {
+      "map_id": "hourglass",
+      "seed": 0,
+      "pops_in_15s": 194,
+      "passed": true
+    },
+    {
+      "map_id": "hourglass",
+      "seed": 1,
+      "pops_in_15s": 211,
+      "passed": true
+    },
+    {
+      "map_id": "hourglass",
+      "seed": 42,
+      "pops_in_15s": 199,
+      "passed": true
+    },
+    {
+      "map_id": "pegboard",
+      "seed": 0,
+      "pops_in_15s": 192,
+      "passed": true
+    },
+    {
+      "map_id": "pegboard",
+      "seed": 1,
+      "pops_in_15s": 210,
+      "passed": true
+    },
+    {
+      "map_id": "pegboard",
+      "seed": 42,
+      "pops_in_15s": 201,
+      "passed": true
+    },
+    {
+      "map_id": "random_composition",
+      "seed": 0,
+      "pops_in_15s": 317,
+      "passed": true
+    },
+    {
+      "map_id": "random_composition",
+      "seed": 1,
+      "pops_in_15s": 410,
+      "passed": true
+    },
+    {
+      "map_id": "random_composition",
+      "seed": 42,
+      "pops_in_15s": 470,
+      "passed": true
+    },
+    {
+      "map_id": "spiral",
+      "seed": 0,
+      "pops_in_15s": 194,
+      "passed": true
+    },
+    {
+      "map_id": "spiral",
+      "seed": 1,
+      "pops_in_15s": 209,
+      "passed": true
+    },
+    {
+      "map_id": "spiral",
+      "seed": 42,
+      "pops_in_15s": 201,
+      "passed": true
+    },
+    {
+      "map_id": "wedge",
+      "seed": 0,
+      "pops_in_15s": 356,
+      "passed": true
+    },
+    {
+      "map_id": "wedge",
+      "seed": 1,
+      "pops_in_15s": 354,
+      "passed": true
+    },
+    {
+      "map_id": "wedge",
+      "seed": 42,
+      "pops_in_15s": 371,
+      "passed": true
+    },
+    {
+      "map_id": "windmill",
+      "seed": 0,
+      "pops_in_15s": 192,
+      "passed": true
+    },
+    {
+      "map_id": "windmill",
+      "seed": 1,
+      "pops_in_15s": 211,
+      "passed": true
+    },
+    {
+      "map_id": "windmill",
+      "seed": 42,
+      "pops_in_15s": 201,
+      "passed": true
+    },
+    {
+      "map_id": "zigzag",
+      "seed": 0,
+      "pops_in_15s": 193,
+      "passed": true
+    },
+    {
+      "map_id": "zigzag",
+      "seed": 1,
+      "pops_in_15s": 211,
+      "passed": true
+    },
+    {
+      "map_id": "zigzag",
+      "seed": 42,
+      "pops_in_15s": 200,
+      "passed": true
+    }
+  ],
+  "pacing": [
+    {
+      "map_id": "arc_funnel",
+      "seed": 160993097,
+      "passed": true,
+      "explode_s": 31.216666666666665,
+      "duration_s": 34.733333333333334,
+      "effective_seed": 160993097,
+      "ring_limit": 1369,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 9.637
+    },
+    {
+      "map_id": "arc_funnel",
+      "seed": 855053424,
+      "passed": true,
+      "explode_s": 27.883333333333333,
+      "duration_s": 31.4,
+      "effective_seed": 855053424,
+      "ring_limit": 1086,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 14.996
+    },
+    {
+      "map_id": "arc_funnel",
+      "seed": 1019368534,
+      "passed": true,
+      "explode_s": 26.891666666666666,
+      "duration_s": 30.4,
+      "effective_seed": 1019368534,
+      "ring_limit": 1045,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 4.415
+    },
+    {
+      "map_id": "arc_funnel",
+      "seed": 1357773713,
+      "passed": true,
+      "explode_s": 32.43333333333333,
+      "duration_s": 35.93333333333333,
+      "effective_seed": 1357773713,
+      "ring_limit": 1426,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 22.355
+    },
+    {
+      "map_id": "arc_funnel",
+      "seed": 2052069066,
+      "passed": true,
+      "explode_s": 32.291666666666664,
+      "duration_s": 35.8,
+      "effective_seed": 2052069066,
+      "ring_limit": 1482,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 10.248
+    },
+    {
+      "map_id": "crescent",
+      "seed": 550058603,
+      "passed": true,
+      "explode_s": 31.141666666666666,
+      "duration_s": 34.666666666666664,
+      "effective_seed": 550058603,
+      "ring_limit": 1303,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 19.401
+    },
+    {
+      "map_id": "crescent",
+      "seed": 955333077,
+      "passed": true,
+      "explode_s": 27.875,
+      "duration_s": 31.4,
+      "effective_seed": 955333077,
+      "ring_limit": 1094,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 4.875
+    },
+    {
+      "map_id": "crescent",
+      "seed": 1221545444,
+      "passed": true,
+      "explode_s": 29.016666666666666,
+      "duration_s": 32.53333333333333,
+      "effective_seed": 1221545444,
+      "ring_limit": 1141,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 6.551
+    },
+    {
+      "map_id": "crescent",
+      "seed": 1229914738,
+      "passed": true,
+      "explode_s": 31.233333333333334,
+      "duration_s": 34.733333333333334,
+      "effective_seed": 1229914738,
+      "ring_limit": 1319,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 7.504
+    },
+    {
+      "map_id": "crescent",
+      "seed": 1345378059,
+      "passed": true,
+      "explode_s": 31.291666666666668,
+      "duration_s": 34.8,
+      "effective_seed": 1345378059,
+      "ring_limit": 1406,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 21.511
+    },
+    {
+      "map_id": "curved_channels",
+      "seed": 68036906,
+      "passed": true,
+      "explode_s": 27.975,
+      "duration_s": 31.5,
+      "effective_seed": 68036906,
+      "ring_limit": 1070,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 4.638
+    },
+    {
+      "map_id": "curved_channels",
+      "seed": 632629929,
+      "passed": true,
+      "explode_s": 32.34166666666667,
+      "duration_s": 35.86666666666667,
+      "effective_seed": 632629929,
+      "ring_limit": 1449,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 15.816
+    },
+    {
+      "map_id": "curved_channels",
+      "seed": 1559775496,
+      "passed": true,
+      "explode_s": 30.133333333333333,
+      "duration_s": 33.63333333333333,
+      "effective_seed": 1559775496,
+      "ring_limit": 1246,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 7.002
+    },
+    {
+      "map_id": "curved_channels",
+      "seed": 1832931423,
+      "passed": true,
+      "explode_s": 31.3,
+      "duration_s": 34.8,
+      "effective_seed": 1832931423,
+      "ring_limit": 1416,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 8.596
+    },
+    {
+      "map_id": "funnel",
+      "seed": 223546069,
+      "passed": true,
+      "explode_s": 29.083333333333332,
+      "duration_s": 32.6,
+      "effective_seed": 223546069,
+      "ring_limit": 1216,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 7.343
+    },
+    {
+      "map_id": "funnel",
+      "seed": 507698329,
+      "passed": true,
+      "explode_s": 30.166666666666668,
+      "duration_s": 33.666666666666664,
+      "effective_seed": 507698329,
+      "ring_limit": 1335,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 8.228
+    },
+    {
+      "map_id": "funnel",
+      "seed": 870878352,
+      "passed": true,
+      "explode_s": 32.375,
+      "duration_s": 35.9,
+      "effective_seed": 870878352,
+      "ring_limit": 1465,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 8.657
+    },
+    {
+      "map_id": "funnel",
+      "seed": 1339857563,
+      "passed": true,
+      "explode_s": 29.05,
+      "duration_s": 32.56666666666667,
+      "effective_seed": 1339857563,
+      "ring_limit": 1179,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 5.351
+    },
+    {
+      "map_id": "gear_pit",
+      "seed": 845581195,
+      "passed": true,
+      "explode_s": 30.025,
+      "duration_s": 33.53333333333333,
+      "effective_seed": 845581195,
+      "ring_limit": 1172,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 6.919
+    },
+    {
+      "map_id": "gear_pit",
+      "seed": 876450462,
+      "passed": true,
+      "explode_s": 30.166666666666668,
+      "duration_s": 33.666666666666664,
+      "effective_seed": 876450462,
+      "ring_limit": 1315,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 9.241
+    },
+    {
+      "map_id": "gear_pit",
+      "seed": 1441361146,
+      "passed": true,
+      "explode_s": 31.191666666666666,
+      "duration_s": 34.7,
+      "effective_seed": 1441361146,
+      "ring_limit": 1322,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 7.152
+    },
+    {
+      "map_id": "gear_pit",
+      "seed": 1528952571,
+      "passed": true,
+      "explode_s": 27.966666666666665,
+      "duration_s": 31.466666666666665,
+      "effective_seed": 1528952571,
+      "ring_limit": 1084,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 7.654
+    },
+    {
+      "map_id": "hourglass",
+      "seed": 741040534,
+      "passed": true,
+      "explode_s": 29.091666666666665,
+      "duration_s": 32.6,
+      "effective_seed": 741040534,
+      "ring_limit": 1178,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 6.741
+    },
+    {
+      "map_id": "hourglass",
+      "seed": 1487305357,
+      "passed": true,
+      "explode_s": 29.133333333333333,
+      "duration_s": 32.63333333333333,
+      "effective_seed": 1487305357,
+      "ring_limit": 1215,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 6.217
+    },
+    {
+      "map_id": "hourglass",
+      "seed": 1659960750,
+      "passed": true,
+      "explode_s": 28.958333333333332,
+      "duration_s": 32.46666666666667,
+      "effective_seed": 1659960750,
+      "ring_limit": 1148,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 15.398
+    },
+    {
+      "map_id": "hourglass",
+      "seed": 2090856984,
+      "passed": true,
+      "explode_s": 31.216666666666665,
+      "duration_s": 34.733333333333334,
+      "effective_seed": 2090856984,
+      "ring_limit": 1342,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 7.068
+    },
+    {
+      "map_id": "pegboard",
+      "seed": 173999318,
+      "passed": true,
+      "explode_s": 31.266666666666666,
+      "duration_s": 34.766666666666666,
+      "effective_seed": 173999318,
+      "ring_limit": 1222,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 6.079
+    },
+    {
+      "map_id": "pegboard",
+      "seed": 529120697,
+      "passed": true,
+      "explode_s": 32.333333333333336,
+      "duration_s": 35.833333333333336,
+      "effective_seed": 529120697,
+      "ring_limit": 1325,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 8.569
+    },
+    {
+      "map_id": "pegboard",
+      "seed": 791115910,
+      "passed": true,
+      "explode_s": 31.333333333333332,
+      "duration_s": 34.833333333333336,
+      "effective_seed": 791115910,
+      "ring_limit": 1284,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 6.892
+    },
+    {
+      "map_id": "pegboard",
+      "seed": 1699712728,
+      "passed": true,
+      "explode_s": 27.941666666666666,
+      "duration_s": 31.466666666666665,
+      "effective_seed": 1699712728,
+      "ring_limit": 1052,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 13.621
+    },
+    {
+      "map_id": "random_composition",
+      "seed": 483013792,
+      "passed": true,
+      "explode_s": 31.566666666666666,
+      "duration_s": 35.06666666666667,
+      "effective_seed": 483061306,
+      "ring_limit": 1243,
+      "cooldown_s": 1.25,
+      "forced": false,
+      "attempts": 7,
+      "elapsed_s": 90.186
+    },
+    {
+      "map_id": "random_composition",
+      "seed": 1401986816,
+      "passed": true,
+      "explode_s": 28.25,
+      "duration_s": 31.766666666666666,
+      "effective_seed": 1401986816,
+      "ring_limit": 1367,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 10.322
+    },
+    {
+      "map_id": "random_composition",
+      "seed": 1789977948,
+      "passed": true,
+      "explode_s": 33.45,
+      "duration_s": 36.96666666666667,
+      "effective_seed": 1789977948,
+      "ring_limit": 1473,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 10.684
+    },
+    {
+      "map_id": "random_composition",
+      "seed": 2137470413,
+      "passed": true,
+      "explode_s": 27.191666666666666,
+      "duration_s": 30.7,
+      "effective_seed": 2137478332,
+      "ring_limit": 1248,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 2,
+      "elapsed_s": 39.084
+    },
+    {
+      "map_id": "spiral",
+      "seed": 226864458,
+      "passed": true,
+      "explode_s": 29.075,
+      "duration_s": 32.6,
+      "effective_seed": 226864458,
+      "ring_limit": 1117,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 15.782
+    },
+    {
+      "map_id": "spiral",
+      "seed": 1167919771,
+      "passed": true,
+      "explode_s": 30.15,
+      "duration_s": 33.666666666666664,
+      "effective_seed": 1167919771,
+      "ring_limit": 1223,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 7.9
+    },
+    {
+      "map_id": "spiral",
+      "seed": 1837780772,
+      "passed": true,
+      "explode_s": 29.091666666666665,
+      "duration_s": 32.6,
+      "effective_seed": 1837780772,
+      "ring_limit": 1126,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 5.449
+    },
+    {
+      "map_id": "spiral",
+      "seed": 2127211591,
+      "passed": true,
+      "explode_s": 31.325,
+      "duration_s": 34.833333333333336,
+      "effective_seed": 2127211591,
+      "ring_limit": 1330,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 7.516
+    },
+    {
+      "map_id": "wedge",
+      "seed": 625657878,
+      "passed": true,
+      "explode_s": 28.058333333333334,
+      "duration_s": 31.566666666666666,
+      "effective_seed": 625657878,
+      "ring_limit": 1401,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 15.931
+    },
+    {
+      "map_id": "wedge",
+      "seed": 755328009,
+      "passed": true,
+      "explode_s": 26.033333333333335,
+      "duration_s": 30.0,
+      "effective_seed": 755328009,
+      "ring_limit": 1261,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 19.408
+    },
+    {
+      "map_id": "wedge",
+      "seed": 797414914,
+      "passed": true,
+      "explode_s": 26.008333333333333,
+      "duration_s": 30.0,
+      "effective_seed": 797422833,
+      "ring_limit": 1238,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 2,
+      "elapsed_s": 12.305
+    },
+    {
+      "map_id": "wedge",
+      "seed": 1692894209,
+      "passed": true,
+      "explode_s": 27.116666666666667,
+      "duration_s": 30.633333333333333,
+      "effective_seed": 1692910047,
+      "ring_limit": 1350,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 3,
+      "elapsed_s": 24.484
+    },
+    {
+      "map_id": "windmill",
+      "seed": 275687876,
+      "passed": true,
+      "explode_s": 31.15,
+      "duration_s": 34.666666666666664,
+      "effective_seed": 275687876,
+      "ring_limit": 1314,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 9.13
+    },
+    {
+      "map_id": "windmill",
+      "seed": 438731366,
+      "passed": true,
+      "explode_s": 27.866666666666667,
+      "duration_s": 31.366666666666667,
+      "effective_seed": 438731366,
+      "ring_limit": 1035,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 4.857
+    },
+    {
+      "map_id": "windmill",
+      "seed": 697410190,
+      "passed": true,
+      "explode_s": 30.191666666666666,
+      "duration_s": 33.7,
+      "effective_seed": 697410190,
+      "ring_limit": 1246,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 10.431
+    },
+    {
+      "map_id": "windmill",
+      "seed": 2083927002,
+      "passed": true,
+      "explode_s": 26.858333333333334,
+      "duration_s": 30.366666666666667,
+      "effective_seed": 2083927002,
+      "ring_limit": 1006,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 12.567
+    },
+    {
+      "map_id": "zigzag",
+      "seed": 1059490719,
+      "passed": true,
+      "explode_s": 29.116666666666667,
+      "duration_s": 32.63333333333333,
+      "effective_seed": 1059490719,
+      "ring_limit": 1173,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 5.601
+    },
+    {
+      "map_id": "zigzag",
+      "seed": 1150894410,
+      "passed": true,
+      "explode_s": 32.34166666666667,
+      "duration_s": 35.86666666666667,
+      "effective_seed": 1150894410,
+      "ring_limit": 1467,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 9.295
+    },
+    {
+      "map_id": "zigzag",
+      "seed": 1293492056,
+      "passed": true,
+      "explode_s": 31.25,
+      "duration_s": 34.766666666666666,
+      "effective_seed": 1293492056,
+      "ring_limit": 1335,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 20.307
+    },
+    {
+      "map_id": "zigzag",
+      "seed": 1373058869,
+      "passed": true,
+      "explode_s": 32.2,
+      "duration_s": 35.7,
+      "effective_seed": 1373058869,
+      "ring_limit": 1332,
+      "cooldown_s": 1.0,
+      "forced": false,
+      "attempts": 1,
+      "elapsed_s": 19.23
+    }
+  ],
+  "health_passed": true,
+  "success_rate": 1.0,
+  "complete": true,
+  "passed": true
+}

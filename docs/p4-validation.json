@@ -1,0 +1,18 @@
+{
+  "accounts": 100,
+  "published": 100,
+  "fixture": "30s 1080x1920 H.264/AAC black test video, reused; this is not a renderer throughput benchmark",
+  "measured": {
+    "now": 1800040080,
+    "pending": 0,
+    "sends": 200,
+    "deliveries": 202,
+    "retries": 2,
+    "acks": 200,
+    "writes": 5622,
+    "reads": 21781
+  },
+  "queue_operations": 604,
+  "cleanup": "100 objects removed after simulated 3 days; simulation metadata retained",
+  "scope": "Local D1/R2 through workerd; deterministic queue transport and test-only clock; excludes owner/account provisioning and real TikTok"
+}
