@@ -6,6 +6,7 @@ import { all, ApiFailure, first } from './lib/http';
 import { requireSession } from './lib/session';
 import { authRoutes } from './routes/auth';
 import { accountRoutes } from './routes/accounts';
+import { statsRoutes } from './routes/stats';
 import { pipelineRoutes } from './routes/pipeline';
 import { rendererRoutes } from './routes/renderer';
 import { tiktokRoutes } from './routes/tiktok';
@@ -65,7 +66,7 @@ export function createApp(deps: Dependencies = {}) {
   });
   app.get('/api/health', async (c) => {
     await first(c, 'SELECT 1');
-    return c.json({ ok: true, phase: 'P5', environment: c.env.APP_ENV });
+    return c.json({ ok: true, phase: 'P6', environment: c.env.APP_ENV });
   });
   app.get('/api/audit-log', async (c) => {
     const before = Number(c.req.query('before') || Number.MAX_SAFE_INTEGER);
@@ -75,6 +76,7 @@ export function createApp(deps: Dependencies = {}) {
     return c.json({ entries, next_cursor: entries.length === 50 ? entries[entries.length - 1].id : null });
   });
   app.route('/api/accounts', accountRoutes());
+  app.route('/api/accounts', statsRoutes());
   app.route('/api', pipelineRoutes(deps));
   app.route('/', tiktokRoutes(deps));
   app.all('/api/*', () => { throw new ApiFailure('NOT_FOUND', 'Đường dẫn không tồn tại.', 404); });

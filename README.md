@@ -1,9 +1,8 @@
 # PrismPop
 
 PrismPop creates vertical videos of balls multiplying when squeezed inside a circular arena.
-This repository implements **P1–P4** of the supplied TikTok Ball Simulator plan:
-the renderer, secure Studio, render queue, R2 video library and mock posting pipeline. TikTok registration
-(P0) can proceed separately; real TikTok integration is P5.
+The Studio includes the renderer, R2 video library, mock posting pipeline, and P6 account statistics.
+Live OAuth and Display API validation depend on TikTok app registration and approved scopes in P0.
 
 ## Start the Studio
 
@@ -29,7 +28,8 @@ the next code before performing step-up if the current code was just used for lo
 The dashboard offers accounts, protected details, password reveal, time slots, security
 settings and an audit history. First-run setup is atomic and available only while no owner
 exists. Editing/deleting accounts and opening/revealing details require a ten-minute step-up.
-P4 adds mock connections and posting. Real TikTok connections and posting remain P5.
+Account details include a statistics chart, recent video metrics, and CSV export. The daily
+snapshot also runs with mock connections. See [P6 statistics](docs/RUNBOOK.md#p6-account-statistics).
 
 For automatic rendering, open a second terminal and run `npm run renderer:worker` with the
 P2 Python/FFmpeg environment installed. Open an account, connect the mock provider, accept

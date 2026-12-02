@@ -7,6 +7,7 @@ async function tick() {
   try {
     const crons = ['* * * * *'];
     if (now.getUTCMinutes() === 0 && now.getUTCHours() % 6 === 0) crons.push('0 */6 * * *');
+    if (now.getUTCHours() === 0 && now.getUTCMinutes() === 15) crons.push('15 0 * * *');
     if (now.getUTCHours() === 0 && now.getUTCMinutes() === 30) crons.push('30 0 * * *');
     for (const cron of crons) {
       const response = await fetch(`${base}/cdn-cgi/local/scheduled?cron=${encodeURIComponent(cron)}&format=json`);

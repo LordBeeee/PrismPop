@@ -7,7 +7,8 @@ for (const key of ['ENCRYPTION_KEY', 'SESSION_SECRET', 'SETUP_TOKEN']) {
   if (!process.env[key]) throw new Error(`Missing ${key}; run npm run setup:dev before Compose.`);
 }
 const keys = ['APP_ENV', 'PUBLIC_BASE_URL', 'DEV_WEB_ORIGIN', 'ENCRYPTION_KEY', 'SESSION_SECRET',
-  'SETUP_TOKEN', 'OWNER_EMAIL', 'RESEND_API_KEY', 'RESEND_FROM', 'DEFAULT_TZ', 'RENDERER_SECRET', 'TIKTOK_MODE', 'BUFFER_DAYS'];
+  'SETUP_TOKEN', 'OWNER_EMAIL', 'RESEND_API_KEY', 'RESEND_FROM', 'DEFAULT_TZ', 'RENDERER_SECRET',
+  'TIKTOK_MODE', 'TIKTOK_CLIENT_KEY', 'TIKTOK_CLIENT_SECRET', 'TIKTOK_REDIRECT_URI', 'TIKTOK_SCOPES', 'BUFFER_DAYS'];
 writeFileSync(join(root, 'apps/api/.dev.vars'), keys.filter((key) => process.env[key])
   .map((key) => `${key}=${JSON.stringify(process.env[key])}`).join('\n') + '\n', { mode: 0o600 });
 const wrangler = join(root, 'node_modules/wrangler/bin/wrangler.js');

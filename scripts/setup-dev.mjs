@@ -22,7 +22,8 @@ export function ensureDev() {
     throw new Error('Cấu hình .env thiếu khóa hợp lệ. Xem .env.example và README; không chia sẻ các khóa.');
   }
   const keys = ['APP_ENV', 'PUBLIC_BASE_URL', 'DEV_WEB_ORIGIN', 'ENCRYPTION_KEY', 'SESSION_SECRET',
-    'SETUP_TOKEN', 'OWNER_EMAIL', 'RESEND_API_KEY', 'RESEND_FROM', 'DEFAULT_TZ', 'RENDERER_SECRET', 'TIKTOK_MODE', 'BUFFER_DAYS'];
+    'SETUP_TOKEN', 'OWNER_EMAIL', 'RESEND_API_KEY', 'RESEND_FROM', 'DEFAULT_TZ', 'RENDERER_SECRET',
+    'TIKTOK_MODE', 'TIKTOK_CLIENT_KEY', 'TIKTOK_CLIENT_SECRET', 'TIKTOK_REDIRECT_URI', 'TIKTOK_SCOPES', 'BUFFER_DAYS'];
   mkdirSync(join(root, 'apps/api'), { recursive: true });
   writeFileSync(join(root, 'apps/api/.dev.vars'), '# Generated from .env; do not commit.\n' +
     keys.filter((key) => config[key]).map((key) => `${key}=${JSON.stringify(config[key])}`).join('\n') + '\n', { mode: 0o600 });

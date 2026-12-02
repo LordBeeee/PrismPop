@@ -3,8 +3,10 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { Miniflare, Log, LogLevel, convertV4MiniflareOptions } from 'miniflare';
 import { beforeAll, afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { keyedHash } from '../src/lib/crypto';
+import { encrypt, keyedHash } from '../src/lib/crypto';
 import { localDay, nextSlot, wallTimes } from '../src/pipeline/schedule';
+import { collectStats, statsDay } from '../src/pipeline/stats';
+import type { Bindings } from '../src/types';
 let mf: Miniflare, db: D1Database, bucket: R2Bucket;
 let now = 1800000000;
 const secret = 'test-renderer-secret-at-least-32-bytes', sessionSecret = 'session-secret-test-at-least-32-bytes';
@@ -40,7 +42,7 @@ beforeAll(async () => {
     bindings: { APP_ENV: 'test', PUBLIC_BASE_URL: origin, TIKTOK_MODE: 'mock', RENDERER_SECRET: secret, ENCRYPTION_KEY: btoa('12345678901234567890123456789012'), SESSION_SECRET: sessionSecret }, log: new Log(LogLevel.NONE) }));
   db = await mf.getD1Database('DB') as unknown as D1Database;
   bucket = await mf.getR2Bucket('VIDEOS') as unknown as R2Bucket;
-  for (const name of ['0001_initial.sql', '0002_pipeline.sql', '0003_maintenance_cursor.sql']) {
+  for (const name of ['0001_initial.sql', '0002_pipeline.sql', '0003_maintenance_cursor.sql', '0004_tiktok.sql', '0005_stats.sql']) {
     const migration = await readFile(new URL('../migrations/' + name, import.meta.url), 'utf8');
     for (const s of migration.split(';').map((s) => s.trim()).filter(Boolean)) await sql(s);
   }
@@ -49,7 +51,7 @@ beforeAll(async () => {
 }, 60000);
 beforeEach(async () => {
   now = 1800000000;
-  for (const table of ['pipeline_state', 'mock_faults', 'mock_publications', 'outbox', 'pipeline_alerts', 'posts', 'videos', 'jobs', 'accounts', 'sessions', 'renderer_maps']) await sql(`DELETE FROM ${table}`);
+  for (const table of ['pipeline_state', 'mock_faults', 'mock_publications', 'outbox', 'pipeline_alerts', 'stats_snapshots', 'posts', 'videos', 'jobs', 'accounts', 'sessions', 'renderer_maps']) await sql(`DELETE FROM ${table}`);
   const listed = await bucket.list(); if (listed.objects.length) await bucket.delete(listed.objects.map((o) => o.key));
   await sql('INSERT INTO sessions VALUES(?,?,?,?,?)', cookieId, now, now, now + 7 * 86400, now + 3600);
   await control('reset', { now });
@@ -57,6 +59,81 @@ beforeEach(async () => {
   expect(r.status).toBe(200);
 });
 afterAll(async () => { await mf?.dispose(); });
+
+it('collects once per UTC day for 100 mock accounts and serves scoped JSON and CSV', async () => {
+  await sql(`INSERT INTO accounts(id,display_name,status,connection_mode,created_at,updated_at)
+    SELECT value,value,'connected','mock',?,? FROM json_each(?)`, now, now,
+  JSON.stringify(Array.from({ length: 100 }, (_, index) => `stats-${index}`)));
+  const id = 'stats-0';
+  await sql("INSERT INTO jobs(id,account_id,map_kind,seed,params_json,created_at,updated_at) VALUES('stats-job',?,'windmill',1,'{}',?,?)", id, now, now);
+  await sql(`INSERT INTO videos(id,job_id,account_id,map_id,effective_seed,ring_limit,duration_ms,size_bytes,title,sim_params_json,created_at)
+    VALUES('stats-video','stats-job',?,'windmill',1,1200,30000,100,?,'{}',?)`, id, '=SUM(1,2)', now);
+  await sql(`INSERT INTO posts(id,video_id,account_id,scheduled_at,status,publish_id,published_at,created_at,updated_at)
+    VALUES('stats-post','stats-video',?,?,'published','mock:stats-post',?,?,?)`, id, now, now, now, now);
+  const path = `/api/accounts/${id}/stats`;
+  expect((await request(path + '?days=31')).status).toBe(400);
+  expect((await request(path)).status).toBe(200);
+  const cron = '15 0 * * *';
+  await control('scheduled', { cron });
+  const measured = await control('drain');
+  expect(measured).toMatchObject({ sends: 100, deliveries: 100, acks: 100, retries: 0 });
+  expect(measured.writes).toBeLessThan(10000);
+  await control('scheduled', { cron });
+  const at = Math.floor(now / 86400) * 86400;
+  await control('message', { message: { kind: 'stats', id, version: 0, at } });
+  expect((await control('drain')).deliveries).toBe(100);
+  expect((await db.prepare('SELECT COUNT(*) AS n FROM stats_snapshots').first<{ n: number }>())?.n).toBe(101);
+  expect(await (await request(path)).json()).toMatchObject({
+    source: 'mock', status: 'ready', daily: [{ taken_at: at, video_count: 1, followers: null }],
+    videos: [{ tiktok_video_id: 'mock:stats-post', views: 0 }],
+  });
+  const csv = await request(path + '.csv?days=1');
+  expect(csv.headers.get('content-type')).toContain('text/csv');
+  expect(await csv.text()).toContain(`"'=SUM(1,2)"`);
+  expect(await (await request('/api/accounts/stats-1/stats')).json()).toMatchObject({ videos: [] });
+  expect((await request(path, undefined, false, 'GET', { Cookie: '' })).status).toBe(401);
+});
+
+it('reads Display API totals and recent public videos with a millisecond cursor', async () => {
+  const key = btoa('12345678901234567890123456789012');
+  const token = await encrypt('test-access', key, 'account:display:access');
+  await sql(`INSERT INTO accounts(id,display_name,status,connection_mode,tiktok_open_id,scopes,
+    access_token_enc,access_iv,access_expires_at,created_at,updated_at)
+    VALUES('display','Display','connected','sandbox','creator','user.info.stats,video.list',?,?,?,?,?)`,
+  token.enc, token.iv, now + 3600, now, now);
+  const env = {
+    DB: db, TIKTOK_MODE: 'sandbox', ENCRYPTION_KEY: key, TIKTOK_CLIENT_KEY: 'test-key',
+    TIKTOK_CLIENT_SECRET: 'test-secret', PUBLIC_BASE_URL: 'https://studio.example',
+    TIKTOK_REDIRECT_URI: 'https://studio.example/oauth/tiktok/callback',
+  } as Bindings;
+  const cursor = (now - 86400) * 1000;
+  const requests: unknown[] = [];
+  const http: typeof fetch = async (input, init) => {
+    const url = new URL(String(input));
+    expect(init?.headers).toMatchObject({ Authorization: 'Bearer test-access' });
+    const error = { code: 'ok' };
+    if (url.pathname === '/v2/user/info/') return Response.json({
+      error, data: { user: { open_id: 'creator', display_name: 'Creator',
+        follower_count: 17, following_count: 2, likes_count: 80, video_count: 8 } },
+    });
+    expect(url.pathname).toBe('/v2/video/list/');
+    const body = JSON.parse(String(init?.body));
+    requests.push(body);
+    const recent = body.cursor === undefined;
+    return Response.json({ error, data: {
+      videos: [{ id: recent ? '123' : '456', title: 'Sample', create_time: recent ? now - 86400 : now - 15 * 86400,
+        duration: 30, share_url: 'https://www.tiktok.com/', view_count: 12, like_count: 3, comment_count: 1, share_count: 2 }],
+      cursor: recent ? cursor : (now - 15 * 86400) * 1000, has_more: true,
+    } });
+  };
+  await collectStats(env, { kind: 'stats', id: 'display', version: 0, at: statsDay(now) }, now, http);
+  expect(requests).toEqual([{ max_count: 20 }, { max_count: 20, cursor }]);
+  const snapshots = await db.prepare('SELECT source,tiktok_video_id,followers,views,videos_truncated FROM stats_snapshots ORDER BY id').all();
+  expect(snapshots.results).toEqual([
+    { source: 'sandbox', tiktok_video_id: null, followers: 17, views: null, videos_truncated: 0 },
+    { source: 'sandbox', tiktok_video_id: '123', followers: null, views: 12, videos_truncated: 0 },
+  ]);
+});
 
 describe('P4 pipeline', () => {
   it('resolves DST gaps, repeated hours, Monday masks and daily caps', () => {

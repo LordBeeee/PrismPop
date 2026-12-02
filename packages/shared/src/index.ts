@@ -57,3 +57,16 @@ export interface Me {
   email_stepup_available: boolean; timezone: string;
 }
 export interface ApiError { error: { code: string; message: string } }
+export type StatsSnapshot = {
+  taken_at: number; tiktok_video_id: string | null; video_title: string | null;
+  followers: number | null; following: number | null; likes_total: number | null;
+  video_count: number | null; views: number | null; likes: number | null;
+  comments: number | null; shares: number | null; videos_truncated: number;
+};
+
+export type AccountStats = {
+  source: string;
+  status: 'ready' | 'pending' | 'disconnected' | 'missing_scopes';
+  daily: StatsSnapshot[];
+  videos: StatsSnapshot[];
+};

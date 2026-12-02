@@ -53,7 +53,7 @@ export class LiveTikTokClient implements TikTokClient {
     const fields = ['open_id', 'display_name', ...(granted.has('user.info.profile') ? ['username'] : []), ...(granted.has('user.info.stats') ? ['follower_count', 'following_count', 'likes_count', 'video_count'] : [])];
     return (await jsonRequest(this.http, `${base}/v2/user/info/?fields=${fields.join(',')}`, { method: 'GET', headers: { Authorization: `Bearer ${await this.access(id)}` } }, envelope(z.object({ user: userSchema })))).data.user;
   }
-  async listVideos(id: string, cursor = 0) {
+  async listVideos(id: string, cursor?: number) {
     const video = z.object({ id: z.string(), title: z.string(), create_time: z.number().int(), duration: z.number(), share_url: z.string().url(), view_count: z.number().int(), like_count: z.number().int(), comment_count: z.number().int(), share_count: z.number().int() });
     return (await this.api(id, '/v2/video/list/?fields=id,title,create_time,duration,share_url,view_count,like_count,comment_count,share_count', { max_count: 20, cursor }, z.object({ videos: z.array(video).max(20), cursor: z.number().int(), has_more: z.boolean() }))).data;
   }

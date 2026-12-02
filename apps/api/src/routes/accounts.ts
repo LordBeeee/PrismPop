@@ -117,6 +117,7 @@ export function accountRoutes() {
   app.delete('/:id', requireStepup, async (c) => {
     const row = await account(c);
     await timed(c, c.env.DB.batch([
+      c.env.DB.prepare('DELETE FROM stats_snapshots WHERE account_id=?').bind(row.id),
       c.env.DB.prepare('DELETE FROM accounts WHERE id=?').bind(row.id),
       c.env.DB.prepare(`INSERT INTO audit_log(at,actor,action,target) VALUES(?,'owner','account_deleted',?)`)
         .bind(c.get('now'), row.id),

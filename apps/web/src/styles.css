@@ -2124,3 +2124,17 @@ th,
 .video-preview { width:100%; max-height:60vh; background:#000; border-radius:12px; }
 .pipeline-settings { padding:24px; margin-top:24px; display:grid; gap:16px; }
 .pipeline-settings .field { max-width:420px; }
+.stats-panel { margin-top: 20px; }
+.stats-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
+.stats-controls label { display: grid; gap: 6px; }
+.stats-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.stats-totals div { padding: 12px; border: 1px solid currentColor; border-radius: 10px; }
+.stats-totals dd { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; }
+.stats-trend { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin: 18px 0 24px; }
+.stats-trend svg { display: block; width: 100%; }
+.stats-axis { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 24px; font-size: .85rem; }
+.stats-trend figcaption { display: flex; justify-content: space-between; font-size: .85rem; }
+.stats-table { overflow-x: auto; }
+.stats-table table { width: 100%; border-collapse: collapse; }
+.stats-table th, .stats-table td { padding: 10px; text-align: left; }
+.stats-table thead { border-bottom: 1px solid currentColor; }

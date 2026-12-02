@@ -5,6 +5,7 @@ import { api, json, message } from './api';
 import { Avatar, Feedback, Field, Modal, Spinner, Status, ZoneOptions } from './components';
 import { useStudio } from './studio';
 import { AutoPost } from './Pipeline';
+import { AccountStats } from './AccountStats';
 
 export function AccountPage({ id }: { id: string }) {
   const { me, navigate, guard, unlock } = useStudio();
@@ -29,7 +30,7 @@ export function AccountPage({ id }: { id: string }) {
       <button className="button primary" onClick={() => unlock()}><ShieldCheck size={18} />Xác thực bổ sung</button></section>
       : loading ? <Spinner text="Đang mở tài khoản…" /> : account ? <AccountEditor initial={account} initialSlots={slots}
         onSaved={() => setVersion((v) => v + 1)} /> : <Feedback error={error || 'Không tìm thấy tài khoản.'} />}
-    {authorized && account && <AutoPost id={id} onChanged={() => setVersion((v) => v + 1)} />}
+    {authorized && account && <><AutoPost id={id} onChanged={() => setVersion((v) => v + 1)} /><AccountStats key={`${id}:${version}`} id={id} /></>}
   </>;
 }
 

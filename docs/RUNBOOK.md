@@ -95,3 +95,37 @@ passes and at least 90% of pacing cases succeed. `--resume` is only for the same
 revision, runtime, study seed and case count; after changing maps or pacing code, start
 a fresh report instead of reusing old results. The study is CPU-heavy and takes minutes.
 Native npm tools write to docs/; the Docker fallback writes to the mounted out/ directory.
+## P6 account statistics
+
+The stats cron runs daily at 00:15 UTC (07:15 in Ho Chi Minh City). Wrangler and
+the local cron helper both enqueue one maintenance message per connected account
+in the configured TikTok mode. Start the Studio, connect a mock account, and use
+the following command to trigger today's snapshot in local Wrangler:
+
+```powershell
+Invoke-RestMethod 'http://localhost:8787/cdn-cgi/local/scheduled?cron=15%200%20*%20*%20*&format=json'
+```
+
+Open the account detail to see the chart, recent video metrics, and CSV for 7,
+14 or 30 UTC days. The mock provider counts local mock publications and reports
+zero engagement for those videos. Follower and account-like totals are unavailable in mock.
+Daily snapshots remain available after cleanup removes the rendered MP4 files.
+
+After TikTok approves the Display API scopes, set
+`TIKTOK_SCOPES=user.info.basic,video.publish,user.info.stats,video.list` alongside
+the P0 credentials and reconnect the account. If additional scopes are already
+approved and configured, retain them. Display API lists public videos. A private
+`SELF_ONLY` post used for P5 validation is outside that list.
+[Get User Info](https://developers.tiktok.com/docs/en/tiktok-api-v2-get-user-info) ·
+[List Videos](https://developers.tiktok.com/docs/en/tiktok-api-v2-video-list)
+
+Each successful account job stores a total and up to four pages of 20 videos
+published in the preceding 14 days. The Studio identifies a snapshot when more
+pages may remain. Snapshots are keyed by UTC day, integration mode and TikTok
+identity. At 100 accounts one successful sweep adds 300 queue operations
+(send, delivery, acknowledgement) before retries, at most 500 Display API
+requests before token refreshes, and at most 8,100 logical snapshot rows.
+Physical D1 write counts include indexes and outbox work.
+`npm run test:pipeline` checks 100 mock accounts on local D1, duplicate deliveries,
+account isolation and CSV. Comparing statistics with TikTok and measuring the
+production Worker still require P0.

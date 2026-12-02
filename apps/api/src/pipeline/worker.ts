@@ -1,6 +1,7 @@
 import type { Bindings, PipelineMessage } from '../types';
 import { allocate, alert, cleanup, createJobs, enqueue, fill, flushOutbox, one, stmt, sweepOrphans } from './store';
 import { client, TikTokError } from './tiktok';
+import { collectStats, queueStats, statsCron } from './stats';
 
 export async function dispatch(env: Bindings, now: number) {
   await stmt(env, `UPDATE jobs SET status=CASE WHEN attempts>=3 THEN 'failed' ELSE 'pending' END,claim_hash=NULL,claimed_by=NULL,lease_until=NULL,error='LEASE_EXPIRED',updated_at=? WHERE status IN('claimed','uploading') AND lease_until<=?`, now, now).run();
@@ -29,6 +30,7 @@ function enqueueRecovery(env: Bindings, now: number) {
 type Post = { id: string; video_id: string; account_id: string; status: string; version: number; publish_id: string | null; attempts: number; checks: number; scheduled_at: number };
 type Account = { status: string; auto_post: number; consent_at: number | null; approval_mode: string; connection_mode: string; access_expires_at: number | null; caption_template: string; privacy_preference: string; disable_comment: number; disable_duet: number; disable_stitch: number };
 export async function consume(env: Bindings, message: PipelineMessage, now: number): Promise<number | void> {
+  if (message.kind === 'stats') return collectStats(env, message, now);
   if (message.kind === 'fill') { await fill(env, message.id, now); return; }
   if (message.kind === 'allocate') {
     const post = await one<{ approved_at: number | null }>(env, 'SELECT approved_at FROM posts WHERE video_id=?', message.id);
@@ -149,6 +151,7 @@ export async function queueHandler(batch: MessageBatch<PipelineMessage>, env: Bi
 }
 export async function scheduledHandler(cron: string, env: Bindings, now = Math.floor(Date.now() / 1000)) {
   if (cron === '* * * * *') { await dispatch(env, now); return; }
+  if (cron === statsCron) { await queueStats(env, now); await flushOutbox(env, now); return; }
   const kind = cron === '0 */6 * * *' ? 'refresh' : 'fill';
   await stmt(env, `INSERT OR IGNORE INTO outbox(id,kind,payload,available_at) SELECT ?||':'||id||':'||?, ?,json_object('kind',?,'id',id),? FROM accounts WHERE status='connected' AND connection_mode='mock' AND (?='refresh' OR auto_post=1)`, kind, Math.floor(now / (kind === 'fill' ? 86400 : 21600)), kind, kind, now, kind).run();
   await env.DB.batch([

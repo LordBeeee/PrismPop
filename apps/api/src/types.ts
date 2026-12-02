@@ -25,7 +25,7 @@ export interface Bindings {
   TIKTOK_REDIRECT_URI?: string;
   TIKTOK_SCOPES?: string;
 }
-export type PipelineMessage = { kind: 'publish' | 'status' | 'fill' | 'allocate' | 'refresh' | 'revoke'; id: string; version?: number; check?: number };
+export type PipelineMessage = { kind: 'publish' | 'status' | 'fill' | 'allocate' | 'refresh' | 'revoke' | 'stats'; id: string; version?: number; check?: number; at?: number };
 export interface Session {
   id: string; created_at: number; last_seen_at: number; expires_at: number; stepup_until: number;
 }

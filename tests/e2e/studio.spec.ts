@@ -89,6 +89,16 @@ test('sets up, authenticates, gates details and manages accounts on desktop and 
   expect((await page.request.post('/internal/maps', { headers: internalHeaders, data: maps })).status()).toBe(200);
   await page.getByRole('button', { name: 'Kết nối giả lập', exact: true }).click();
   await expect(page.getByText('Đang kết nối TikTok giả lập · SELF_ONLY.')).toBeVisible();
+  const statsCron = await page.request.get('/cdn-cgi/local/scheduled?cron=' + encodeURIComponent('15 0 * * *') + '&format=json');
+  expect(statsCron.ok(), await statsCron.text()).toBe(true);
+  const statsPath = `/api/accounts/${accountId}/stats`;
+  await expect.poll(async () => (await (await page.request.get(statsPath)).json()).status).toBe('ready');
+  await expect(page.getByRole('heading', { name: 'Thống kê TikTok' })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Khoảng thời gian' }).selectOption('7');
+  await expect(page.getByRole('img', { name: 'Biểu đồ Số video' })).toBeVisible();
+  const csvDownload = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Tải CSV' }).click();
+  expect((await csvDownload).suggestedFilename()).toBe('tiktok-stats.csv');
   await page.getByRole('combobox', { name: 'Chế độ duyệt', exact: true }).selectOption('manual_batch');
   await page.getByRole('checkbox', { name: /Tôi đồng ý tạo video/ }).check();
   await page.getByRole('button', { name: 'Bật tự động đăng', exact: true }).click();
