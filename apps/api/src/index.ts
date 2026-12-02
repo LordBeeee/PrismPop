@@ -66,7 +66,7 @@ export function createApp(deps: Dependencies = {}) {
   });
   app.get('/api/health', async (c) => {
     await first(c, 'SELECT 1');
-    return c.json({ ok: true, phase: 'P6', environment: c.env.APP_ENV });
+    return c.json({ ok: true, phase: 'P7', environment: c.env.APP_ENV });
   });
   app.get('/api/audit-log', async (c) => {
     const before = Number(c.req.query('before') || Number.MAX_SAFE_INTEGER);

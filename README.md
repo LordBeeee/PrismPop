@@ -3,6 +3,8 @@
 PrismPop creates vertical videos of balls multiplying when squeezed inside a circular arena.
 The Studio includes the renderer, R2 video library, mock posting pipeline, and P6 account statistics.
 Live OAuth and Display API validation depend on TikTok app registration and approved scopes in P0.
+See [P7 operations](docs/RUNBOOK.md#p7-production-setup) for deployment, nightly backups,
+restore drills and the Cloudflare usage report.
 
 ## Start the Studio
 

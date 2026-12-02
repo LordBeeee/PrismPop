@@ -120,3 +120,11 @@ npm audit has no known vulnerabilities. Package versions and lockfiles are expli
 The CPU benchmark lives in test-only source and is never imported by the production entry.
 It samples the app V8 isolate, because whole-process workerd CPU includes D1 and is not the
 same as a Worker invocation's CPU budget. Results and limitations are recorded in P3.md.
+## P7 database backups
+
+The operator PC runs the nightly backup separately from the renderer. It
+uses Wrangler's native D1 export so the backup comes from one database export
+operation. A paginated Worker route would expose a broader read surface and
+could observe different points in time between pages. Compression and
+encryption run on the PC, and R2 lifecycle manages the 14-day retention.
+[Cloudflare D1 export documentation](https://developers.cloudflare.com/d1/best-practices/import-export-data/)

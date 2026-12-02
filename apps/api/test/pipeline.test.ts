@@ -6,6 +6,7 @@ import { beforeAll, afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { encrypt, keyedHash } from '../src/lib/crypto';
 import { localDay, nextSlot, wallTimes } from '../src/pipeline/schedule';
 import { collectStats, statsDay } from '../src/pipeline/stats';
+import { scheduledHandler } from '../src/pipeline/worker';
 import type { Bindings } from '../src/types';
 let mf: Miniflare, db: D1Database, bucket: R2Bucket;
 let now = 1800000000;
@@ -59,6 +60,17 @@ beforeEach(async () => {
   expect(r.status).toBe(200);
 });
 afterAll(async () => { await mf?.dispose(); });
+
+it('alerts on a missing production backup and clears the alert after upload', async () => {
+  const env = { DB: db, VIDEOS: bucket, APP_ENV: 'production', TIKTOK_MODE: 'mock' } as Bindings;
+  await scheduledHandler('30 0 * * *', env, now);
+  const alert = () => db.prepare("SELECT code FROM pipeline_alerts WHERE id='BACKUP_MISSING:global'").first();
+  expect(await alert()).toEqual({ code: 'BACKUP_MISSING' });
+  const yesterday = new Date((now - 86400) * 1000).toISOString().slice(0, 10);
+  await bucket.put(`backups/${yesterday}/d1.sql.gz.enc`, 'backup fixture');
+  await scheduledHandler('30 0 * * *', env, now);
+  expect(await alert()).toBeNull();
+});
 
 it('collects once per UTC day for 100 mock accounts and serves scoped JSON and CSV', async () => {
   await sql(`INSERT INTO accounts(id,display_name,status,connection_mode,created_at,updated_at)

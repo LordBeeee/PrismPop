@@ -162,6 +162,16 @@ export async function scheduledHandler(cron: string, env: Bindings, now = Math.f
     stmt(env, 'DELETE FROM outbox WHERE sent_at<?', now - 7 * 86400),
   ]);
   await cleanup(env, now);
-  if (kind === 'fill') await sweepOrphans(env, now);
+  if (kind === 'fill') {
+    await sweepOrphans(env, now);
+    if (env.APP_ENV === 'production' && env.VIDEOS) {
+      const yesterday = new Date((now - 86400) * 1000).toISOString().slice(0, 10);
+      let available = false;
+      try { available = !!await env.VIDEOS.head(`backups/${yesterday}/d1.sql.gz.enc`); }
+      catch { /* Treat an unavailable bucket as an unverified backup. */ }
+      if (available) await stmt(env, 'DELETE FROM pipeline_alerts WHERE id=?', 'BACKUP_MISSING:global').run();
+      else await alert(env, 'BACKUP_MISSING', `Chưa xác nhận được bản sao lưu D1 ngày ${yesterday} (UTC).`, now);
+    }
+  }
   await flushOutbox(env, now);
 }
