@@ -2138,3 +2138,5 @@ th,
 .stats-table table { width: 100%; border-collapse: collapse; }
 .stats-table th, .stats-table td { padding: 10px; text-align: left; }
 .stats-table thead { border-bottom: 1px solid currentColor; }
+.auth-public-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; }
+.auth-public-links a { color: inherit; text-underline-offset: .2em; }

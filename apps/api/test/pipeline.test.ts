@@ -193,32 +193,39 @@ describe('P4 pipeline', () => {
     expect((await db.prepare('SELECT status FROM posts').first<{ status: string }>())!.status).toBe('published');
     expect((await db.prepare('SELECT SUM(init_count) AS n FROM mock_publications').first<{ n: number }>())!.n).toBe(1);
   });
-  it('publishes 100 accounts with injected errors, reports measured writes and removes files after three days', async () => {
-    const ids = Array.from({ length: 100 }, (_, i) => `account-${i}`);
+  it('publishes the mock scale workload with injected errors and removes files after three days', async () => {
+    const accounts = process.env.PRISMPOP_SCALE_TEST === '1000' ? 1000 : 100;
+    const ids = Array.from({ length: accounts }, (_, i) => `account-${i}`);
     for (const id of ids) await account(id);
-    const response = await request('/api/jobs', { account_ids: ids }); expect(response.status).toBe(201);
+    for (let offset = 0; offset < ids.length; offset += 100) {
+      const response = await request('/api/jobs', { account_ids: ids.slice(offset, offset + 100) });
+      expect(response.status).toBe(201);
+    }
     for (const id of ids) await uploadJob(id);
     await sql("INSERT INTO mock_faults VALUES('rate','account-0','init','429',1,60)");
     await sql("INSERT INTO mock_faults VALUES('server','account-1','upload','5xx',1,NULL)");
     await sql("INSERT INTO mock_faults VALUES('token','account-2','init','access_token_invalid',1,NULL)");
     await sql("UPDATE accounts SET access_expires_at=0 WHERE id='account-3'");
     const due = await db.prepare('SELECT MAX(scheduled_at) AS n FROM posts').first<{ n: number }>(); now = due!.n;
-    // Dispatcher caps each tick at 50. A second dispatch sends the remaining 50.
-    await control('dispatch', { now }); await control('drain'); await control('dispatch'); await control('drain');
+    for (let offset = 0; offset < accounts; offset += 50) {
+      await control('dispatch', { now }); await control('drain');
+    }
     for (let i = 0; i < 8; i++) { now += 60; await control('drain', { now }); }
-    const count = await db.prepare("SELECT COUNT(*) AS n FROM posts WHERE status='published'").first<{ n: number }>(); expect(count!.n).toBe(100);
-    expect((await db.prepare('SELECT SUM(init_count) AS n FROM mock_publications').first<{ n: number }>())!.n).toBe(100);
-    expect((await bucket.list()).objects).toHaveLength(100);
+    const count = await db.prepare("SELECT COUNT(*) AS n FROM posts WHERE status='published'").first<{ n: number }>(); expect(count!.n).toBe(accounts);
+    expect((await db.prepare('SELECT SUM(init_count) AS n FROM mock_publications').first<{ n: number }>())!.n).toBe(accounts);
+    const stored = await bucket.list({ limit: 1000 });
+    expect(stored.objects).toHaveLength(accounts);
+    expect(stored.truncated).toBe(false);
     const measured = await control('metrics');
-    expect(measured.writes).toBeLessThan(20000);
+    if (accounts === 100) expect(measured.writes).toBeLessThan(20000);
     const last = await db.prepare('SELECT MAX(delete_after) AS n FROM posts').first<{ n: number }>(); now = last!.n + 1;
-    for (let i = 0; i < 6; i++) await control('cleanup', { now });
+    for (let offset = 0; offset < accounts; offset += 20) await control('cleanup', { now });
     expect((await bucket.list()).objects).toHaveLength(0);
-    expect((await db.prepare("SELECT COUNT(*) AS n FROM videos WHERE status='archived' AND sim_params_json IS NOT NULL").first<{ n: number }>())!.n).toBe(100);
-    const report = { accounts: 100, published: count!.n, fixture: '30s 1080x1920 H.264/AAC black test video, reused; this is not a renderer throughput benchmark', measured, queue_operations: measured.sends + measured.deliveries + measured.acks + measured.retries, cleanup: '100 objects removed after simulated 3 days; simulation metadata retained', scope: 'Local D1/R2 through workerd; deterministic queue transport and test-only clock; excludes owner/account provisioning and real TikTok' };
+    expect((await db.prepare("SELECT COUNT(*) AS n FROM videos WHERE status='archived' AND sim_params_json IS NOT NULL").first<{ n: number }>())!.n).toBe(accounts);
+    const report = { accounts, published: count!.n, fixture: '30s 1080x1920 H.264/AAC black test video, reused; this is not a renderer throughput benchmark', measured, queue_operations: measured.sends + measured.deliveries + measured.acks + measured.retries, cleanup: `${accounts} objects removed after simulated 3 days; simulation metadata retained`, scope: 'Local D1/R2 through workerd; deterministic queue transport and test-only clock; excludes owner/account provisioning and real TikTok' };
     await mkdir(new URL('../../../docs/', import.meta.url), { recursive: true });
-    await writeFile(new URL('../../../docs/p4-validation.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
-  }, 180000);
+    await writeFile(new URL(accounts === 1000 ? '../../../docs/p8-validation.json' : '../../../docs/p4-validation.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
+  }, 360000);
   it.each([
     ['scope_not_authorized', 'needs_reconnect'], ['access_token_invalid', 'needs_reconnect'],
     ['spam_risk_user_banned_from_posting', 'paused'], ['unaudited_client_can_only_post_to_private_accounts', 'connected'],

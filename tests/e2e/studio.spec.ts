@@ -3,6 +3,11 @@ import { expect, test } from '@playwright/test';
 import { totp } from '../../apps/api/src/lib/totp';
 
 test('sets up, authenticates, gates details and manages accounts on desktop and mobile', async ({ page, browser }) => {
+  for (const [path, title] of [['/product', 'PrismPop Studio'], ['/privacy', 'Chính sách quyền riêng tư'], ['/terms', 'Điều khoản sử dụng']]) {
+    const response = await page.request.get(path);
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toContain(`<h1>${title}</h1>`);
+  }
   const credentials = JSON.parse(await readFile('out/e2e/credentials.json', 'utf8')) as { setup_token: string; renderer_secret: string };
   const errors: string[] = [];
   const timings: { route: string; application_ms: number }[] = [];
@@ -99,6 +104,9 @@ test('sets up, authenticates, gates details and manages accounts on desktop and 
   const csvDownload = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Tải CSV' }).click();
   expect((await csvDownload).suggestedFilename()).toBe('tiktok-stats.csv');
+  if (process.env.PRISMPOP_AUDIT_FRAMES) {
+    await page.getByRole('heading', { name: 'Thống kê TikTok' }).locator('xpath=ancestor::section[1]').screenshot({ path: 'out/p8-demo-stats.png' });
+  }
   await page.getByRole('combobox', { name: 'Chế độ duyệt', exact: true }).selectOption('manual_batch');
   await page.getByRole('checkbox', { name: /Tôi đồng ý tạo video/ }).check();
   await page.getByRole('button', { name: 'Bật tự động đăng', exact: true }).click();
@@ -120,6 +128,9 @@ test('sets up, authenticates, gates details and manages accounts on desktop and 
   await expect(page.getByText('P4 browser fixture', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Xem video', exact: true }).click();
   await expect.poll(async () => page.locator('video').evaluate((v) => v.readyState)).toBeGreaterThanOrEqual(1);
+  if (process.env.PRISMPOP_AUDIT_FRAMES) {
+    await page.getByRole('dialog').screenshot({ path: 'out/p8-demo-video.png' });
+  }
   expect((await page.request.get(`/api/videos/${videoId}/content`, { headers: { Range: 'bytes=0-31' } })).status()).toBe(206);
   await page.getByRole('button', { name: 'Đóng', exact: true }).click();
   await page.getByRole('link', { name: 'Hàng đợi', exact: true }).click();

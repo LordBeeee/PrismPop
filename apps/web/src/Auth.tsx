@@ -68,5 +68,7 @@ export function Auth({ setup, onLogin, onSetup }: {
         <button className="button primary full" disabled={busy}>{busy ? 'Đang xử lý…' : setup ? 'Tạo không gian' : 'Đăng nhập'}</button>
       </form><p className="auth-note"><ShieldCheck size={16} />Được bảo vệ bằng khóa truy cập và TOTP.</p>
     </>}
-  </div><span className="auth-copyright">PrismPop Studio · Không gian sáng tạo của bạn</span></section></main>;
+  </div><nav className="auth-copyright auth-public-links" aria-label="Thông tin sản phẩm">
+    <a href="/product">Giới thiệu</a><a href="/privacy">Quyền riêng tư</a><a href="/terms">Điều khoản</a>
+  </nav></section></main>;
 }

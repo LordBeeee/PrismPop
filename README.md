@@ -5,6 +5,8 @@ The Studio includes the renderer, R2 video library, mock posting pipeline, and P
 Live OAuth and Display API validation depend on TikTok app registration and approved scopes in P0.
 See [P7 operations](docs/RUNBOOK.md#p7-production-setup) for deployment, nightly backups,
 restore drills and the Cloudflare usage report.
+See [P8 audit and scale](docs/P8.md) for public pages, the mock walkthrough and the
+1,000-account load test.
 
 ## Start the Studio
 

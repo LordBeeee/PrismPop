@@ -19,6 +19,8 @@
     "backup:nightly": "node scripts/backup.mjs --nightly",
     "backup:restore": "node scripts/backup.mjs --restore",
     "usage:report": "node scripts/usage-report.mjs",
+    "test:scale": "node scripts/test-scale.mjs",
+    "audit:demo": "node scripts/audit-demo.mjs",
     "render": "node scripts/renderer.mjs render",
     "test": "npm run check --workspaces --if-present && npm run test --workspaces --if-present && node scripts/renderer.mjs test",
     "test:js": "npm run test --workspaces --if-present",
