@@ -56,7 +56,7 @@ test('sets up, authenticates, gates details and manages accounts on desktop and 
     await modal.getByRole('button', { name: 'Tạo tài khoản' }).click();
     const data = await (await reply).json() as { id: string };
     await expect(modal).not.toBeVisible();
-    await expect(page.getByRole('button', { name: new RegExp(name) })).toBeVisible();
+    await expect(page.locator('.account-link').filter({ hasText: name })).toBeVisible();
     return data.id;
   }
   const accountId = await add('Rainbow Studio', 'rainbow.studio', 'Mô phỏng, Hằng ngày');
@@ -64,7 +64,7 @@ test('sets up, authenticates, gates details and manages accounts on desktop and 
   await add('Marble Garden', 'marble.garden', 'Sáng tạo');
   await page.screenshot({ path: 'out/p3-accounts-desktop.png', fullPage: true });
   expect((await page.request.get(`/api/accounts/${accountId}`)).status()).toBe(403);
-  await page.getByRole('button', { name: /Rainbow Studio/ }).click();
+  await page.locator('.account-link').filter({ hasText: 'Rainbow Studio' }).click();
   await expect(page.getByRole('heading', { name: 'Mở chi tiết tài khoản' })).toBeVisible();
   await page.getByRole('button', { name: 'Xác thực bổ sung', exact: true }).click();
   const modal = page.getByRole('dialog');
@@ -147,15 +147,19 @@ test('sets up, authenticates, gates details and manages accounts on desktop and 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('link', { name: 'Tài khoản', exact: true }).click();
-  await page.getByRole('button', { name: /Rainbow Studio/ }).click();
+  await page.locator('.account-link').filter({ hasText: 'Rainbow Studio' }).click();
   await page.screenshot({ path: 'out/p3-account-detail.png', fullPage: true });
   await page.getByRole('button', { name: 'Tất cả tài khoản' }).click();
-  await page.getByRole('button', { name: /Moonlight Loops/ }).click();
-  await expect(page.getByRole('heading', { name: 'Moonlight Loops', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Xóa tài khoản', exact: true }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Xác nhận xóa' }).click();
-  await expect(page.getByRole('button', { name: /Rainbow Studio/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Moonlight Loops/ })).not.toBeVisible();
+  const deleteMoonlight = page.getByRole('button', { name: 'Xóa tài khoản Moonlight Loops', exact: true });
+  const deleteDialog = page.getByRole('dialog', { name: 'Xóa tài khoản này?' });
+  await deleteMoonlight.click();
+  await expect(deleteDialog.getByText(/Moonlight Loops/)).toBeVisible();
+  await deleteDialog.getByRole('button', { name: 'Giữ lại' }).click();
+  await expect(deleteMoonlight).toBeVisible();
+  await deleteMoonlight.click();
+  await deleteDialog.getByRole('button', { name: 'Xác nhận xóa' }).click();
+  await expect(page.locator('.account-link').filter({ hasText: 'Rainbow Studio' })).toBeVisible();
+  await expect(deleteMoonlight).not.toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: 'out/p3-accounts-mobile.png', fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

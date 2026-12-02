@@ -1157,6 +1157,17 @@ tbody tr:hover {
 .detail-button:hover {
   color: #c9f6e4;
 }
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.account-actions .danger-text {
+  color: var(--danger);
+}
+.account-actions .danger-text:hover {
+  text-decoration: underline;
+}
 .panel-footnote {
   border-top: 1px solid #2a3844;
   padding: 14px 24px;

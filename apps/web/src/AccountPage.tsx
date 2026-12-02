@@ -2,7 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import type { AccountDetail, Slot } from '@prismpop/shared';
 import { ArrowLeft, CalendarClock, Check, Copy, Eye, EyeOff, LockKeyhole, Plus, Save, ShieldCheck, Trash2 } from 'lucide-react';
 import { api, json, message } from './api';
-import { Avatar, Feedback, Field, Modal, Spinner, Status, ZoneOptions } from './components';
+import { Avatar, Feedback, Field, Spinner, Status, ZoneOptions } from './components';
+import { DeleteAccount } from './DeleteAccount';
 import { useStudio } from './studio';
 import { AutoPost } from './Pipeline';
 import { AccountStats } from './AccountStats';
@@ -86,11 +87,6 @@ function AccountEditor({ initial, initialSlots, onSaved }: {
       setSlotNotice('Đã lưu lịch đăng.'); }
     catch (e) { if (!guard(e, saveSlots)) setSlotError(message(e)); } finally { setBusy(false); }
   }
-  async function remove() {
-    setBusy(true); setError('');
-    try { await api(`/api/accounts/${form.id}`, json('DELETE', {})); navigate('/accounts'); }
-    catch (e) { setDeleting(false); if (!guard(e, remove)) setError(message(e)); } finally { setBusy(false); }
-  }
   return <><div className="page-heading detail-heading"><div className="account-heading"><Avatar name={form.display_name} /><div><span className="eyebrow">CHI TIẾT TÀI KHOẢN</span><h1>{form.display_name}</h1><Status value={form.status} /></div></div>
       <span className="verification-badge"><ShieldCheck size={16} />Đã xác thực đến {new Date(me.session.stepup_until * 1000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span></div>
     <Feedback error={error} success={notice} />
@@ -138,8 +134,7 @@ function AccountEditor({ initial, initialSlots, onSaved }: {
       </section><section className="connection-note"><ShieldCheck size={21} /><h3>Chuẩn bị theo nhịp của bạn</h3><p>Bạn có thể lưu thông tin và lịch đăng trước khi kết nối TikTok.</p></section>
       <button className="button danger-outline full" onClick={() => setDeleting(true)}><Trash2 size={16} />Xóa tài khoản</button></aside>
     </div>
-    {deleting && <Modal title="Xóa tài khoản này?" description={`Thông tin và lịch đăng của ${form.display_name} sẽ bị xóa.`} onClose={() => setDeleting(false)}>
-      <p className="muted">Thao tác này không xóa tài khoản trên TikTok.</p><div className="modal-actions"><button className="button secondary" onClick={() => setDeleting(false)}>Giữ lại</button><button className="button danger" disabled={busy} onClick={() => void remove()}>Xác nhận xóa</button></div></Modal>}
+    {deleting && <DeleteAccount id={form.id} name={form.display_name} onClose={() => setDeleting(false)} onDeleted={() => navigate('/accounts')} />}
   </>;
 }
 function UsersIcon() { return <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></svg>; }

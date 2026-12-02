@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import type { AccountSummary } from '@prismpop/shared';
-import { CheckCheck, Clock3, Link2, LockKeyhole, Plus, Search, Users, X } from 'lucide-react';
+import { CheckCheck, Clock3, Link2, LockKeyhole, Plus, Search, Trash2, Users, X } from 'lucide-react';
 import { api, json, message } from './api';
 import { Avatar, Feedback, Field, Modal, Spinner, Status, ZoneOptions } from './components';
 import { useStudio } from './studio';
+import { DeleteAccount } from './DeleteAccount';
 
 type Listing = { accounts: AccountSummary[]; total: number; page_size: number; stats: {
   connected: number; pending: number; paused: number;
@@ -13,6 +14,7 @@ export function Accounts() {
   const [data, setData] = useState<Listing | null>(null), [query, setQuery] = useState('');
   const [filter, setFilter] = useState(''), [page, setPage] = useState(1), [version, setVersion] = useState(0);
   const [create, setCreate] = useState(false), [error, setError] = useState(''), [loading, setLoading] = useState(true);
+  const [deleting, setDeleting] = useState<AccountSummary | null>(null);
   useEffect(() => {
     const controller = new AbortController(); setLoading(true); setError('');
     const timer = window.setTimeout(() => {
@@ -41,7 +43,10 @@ export function Accounts() {
           <td><button className="account-link" onClick={() => navigate(`/accounts/${account.id}`)}><Avatar name={account.display_name} index={index} /><span><strong>{account.display_name}</strong><small>{account.tiktok_username ? `@${account.tiktok_username.replace(/^@/, '')}` : 'Chưa có username'}</small></span></button></td>
           <td><Status value={account.status} /></td><td className="timezone-cell">{account.timezone.replace('Asia/Ho_Chi_Minh', 'Hồ Chí Minh · UTC+7')}</td>
           <td><div className="tags">{account.tags.length ? account.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>) : <span className="muted-plain">—</span>}</div></td>
-          <td><button className="detail-button" onClick={() => navigate(`/accounts/${account.id}`)}><LockKeyhole size={15} />Chi tiết</button></td>
+          <td><div className="account-actions">
+            <button className="detail-button" onClick={() => navigate(`/accounts/${account.id}`)}><LockKeyhole size={15} />Chi tiết</button>
+            <button className="detail-button danger-text" aria-label={`Xóa tài khoản ${account.display_name}`} onClick={() => setDeleting(account)}><Trash2 size={15} />Xóa</button>
+          </div></td>
         </tr>)}</tbody></table></div> : !error && <div className="empty-state"><div className="empty-art"><Users size={32} /><span /><span /></div>
         <h3>{filter ? 'Chưa tìm thấy tài khoản' : 'Một khởi đầu đầy màu sắc'}</h3><p>{filter ? 'Thử một tên, username hoặc nhãn khác.' : 'Thêm tài khoản đầu tiên để lưu thông tin và chuẩn bị lịch đăng.'}</p>
         <button className="button secondary" onClick={() => filter ? (setFilter(''), setQuery('')) : setCreate(true)}>{filter ? 'Xóa bộ lọc' : 'Thêm tài khoản đầu tiên'}</button></div>}
@@ -49,6 +54,11 @@ export function Accounts() {
       <div className="panel-footnote"><ShieldNote />Chi tiết và mật khẩu luôn cần xác thực bổ sung.</div>
     </section>
     {create && <NewAccount onClose={() => setCreate(false)} onCreated={() => { setCreate(false); setVersion(version + 1); }} />}
+    {deleting && <DeleteAccount id={deleting.id} name={deleting.display_name} onClose={() => setDeleting(null)} onDeleted={() => {
+      setDeleting(null);
+      if (data?.accounts.length === 1 && page > 1) setPage(page - 1);
+      setVersion((current) => current + 1);
+    }} />}
   </>;
 }
 function ShieldNote() { return <LockKeyhole size={15} />; }
